@@ -1,0 +1,43 @@
+import axios from 'axios';
+
+const api = axios.create({
+    baseURL: 'http://localhost:5000/api',
+    withCredentials: true,
+});
+
+// Request interceptor to add access token to headers
+api.interceptors.request.use(
+    (config) => {
+        const token = localStorage.getItem('token'); // Or from state
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
+// Response interceptor to handle token refresh
+api.interceptors.response.use(
+    (response) => response,
+    async (error) => {
+        const originalRequest = error.config;
+
+        // Prevent infinite loop
+        if (error.response && error.response.status === 401 && !originalRequest._retry) {
+            originalRequest._retry = true;
+
+            try {
+                const { data } = await api.post('/auth/refresh');
+                localStorage.setItem('token', data.accessToken);
+                api.defaults.headers.common['Authorization'] = `Bearer ${data.accessToken}`;
+                return api(originalRequest);
+            } catch (err) {
+                return Promise.reject(err);
+            }
+        }
+        return Promise.reject(error);
+    }
+);
+
+export default api;
