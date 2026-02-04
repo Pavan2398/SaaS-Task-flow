@@ -58,81 +58,81 @@ const SignupPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-            <div className="max-w-md w-full bg-slate-800 rounded-2xl shadow-xl overflow-hidden border border-slate-700">
+        <div className="min-h-screen bg-background flex items-center justify-center p-4 transition-colors duration-300 relative">
+            <div className="max-w-md w-full bg-surface rounded-2xl shadow-xl overflow-hidden border border-border">
                 <div className="p-8">
                     <div className="flex justify-center mb-6">
-                        <div className="bg-indigo-500/10 p-3 rounded-xl">
-                            <Layout className="h-8 w-8 text-indigo-500" />
+                        <div className="bg-primary/10 p-3 rounded-xl">
+                            <Layout className="h-8 w-8 text-primary" />
                         </div>
                     </div>
-                    <h2 className="text-3xl font-bold text-center text-white mb-2">Create Account</h2>
-                    <p className="text-center text-slate-400 mb-8">Join thousands of teams shipping faster</p>
+                    <h2 className="text-3xl font-bold text-center text-text-primary mb-2">Create Account</h2>
+                    <p className="text-center text-text-secondary mb-8">Join thousands of teams shipping faster</p>
 
                     <form onSubmit={onSubmit} className="space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-1">Full Name</label>
+                            <label className="block text-sm font-medium text-text-secondary mb-1">Full Name</label>
                             <input
                                 type="text"
                                 name="name"
                                 value={name}
                                 onChange={onChange}
-                                className="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                                className="w-full px-4 py-3 bg-background border border-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                                 placeholder="John Doe"
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
+                            <label className="block text-sm font-medium text-text-secondary mb-1">Email Address</label>
                             <input
                                 type="email"
                                 name="email"
                                 value={email}
                                 onChange={onChange}
-                                className="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                                className="w-full px-4 py-3 bg-background border border-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                                 placeholder="you@example.com"
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-1">Password</label>
+                            <label className="block text-sm font-medium text-text-secondary mb-1">Password</label>
                             <input
                                 type="password"
                                 name="password"
                                 value={password}
                                 onChange={onChange}
-                                className="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                                className="w-full px-4 py-3 bg-background border border-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                                 placeholder="••••••••"
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-1">Confirm Password</label>
+                            <label className="block text-sm font-medium text-text-secondary mb-1">Confirm Password</label>
                             <input
                                 type="password"
                                 name="confirmPassword"
                                 value={confirmPassword}
                                 onChange={onChange}
-                                className="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                                className="w-full px-4 py-3 bg-background border border-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                                 placeholder="••••••••"
                                 required
                             />
                         </div>
 
-                        {isError && <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm text-center">{message}</div>}
+                        {isError && <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 text-sm text-center">{message}</div>}
 
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 hover:scale-[1.02] mt-4"
+                            className="w-full bg-primary hover:bg-primary-hover text-primary-foreground font-semibold py-3 px-4 rounded-lg transition-all shadow-lg shadow-primary/30 flex items-center justify-center gap-2 hover:scale-[1.02] mt-4"
                         >
                             {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Sign Up'}
                         </button>
                     </form>
 
-                    <div className="mt-8 text-center text-sm text-slate-400">
+                    <div className="mt-8 text-center text-sm text-text-secondary">
                         Already have an account?{' '}
-                        <Link to="/login" className="text-indigo-400 hover:text-indigo-300 font-medium">
+                        <Link to="/login" className="text-primary hover:text-primary-hover font-medium">
                             Sign In
                         </Link>
                     </div>

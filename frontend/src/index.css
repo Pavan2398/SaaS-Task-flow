@@ -1,6 +1,97 @@
 @import "tailwindcss";
 
+@layer base {
+  :root {
+    /* 
+       THEME: OCEAN SUNSET (Modern, Vibrant, Borderless)
+       Vibe: Deep Ocean Blues with Warm Coral/Orange Accents
+    */
+    --bg-background: #0a0e27;
+    /* Deep Ocean Navy */
+    --bg-surface: #1a1f3a;
+    /* Midnight Blue */
+    --bg-surface-hover: #252b4a;
+    /* Lighter Navy */
+
+    --text-primary: #e8edf5;
+    /* Cool White-Blue */
+    --text-secondary: #a8b2d1;
+    /* Muted Blue-Gray */
+    --text-muted: #7a8ab0;
+    /* Soft Blue */
+
+    --border-color: transparent;
+    /* NO BORDERS - Clean modern look */
+
+    /* Vibrant Coral/Orange Accents */
+    --primary: #ff6b6b;
+    /* Coral Red */
+    --primary-foreground: #ffffff;
+    --primary-hover: #ff5252;
+    /* Brighter Coral */
+
+    --card-shadow: 0 8px 32px -8px rgba(255, 107, 107, 0.2);
+    /* Coral Glow */
+  }
+
+  /* Force background color on html and body */
+  html {
+    background-color: #0a0e27;
+  }
+
+  body {
+    background-color: #0a0e27;
+    color: #e8edf5;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .card-base {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
+    /* Glass Effect */
+  }
+}
+
 @layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translatey(0px);
+    }
+
+    50% {
+      transform: translatey(-10px);
+    }
+
+    100% {
+      transform: translatey(0px);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px -5px rgba(139, 92, 246, 0.3);
+    }
+
+    to {
+      box-shadow: 0 0 20px 5px rgba(139, 92, 246, 0.5);
+    }
+  }
+
+  /* Original Gradient Animation - Kept for backgrounds */
   .animate-gradient {
     background-size: 300%;
     -webkit-animation: animatedgradient 6s ease infinite alternate;
